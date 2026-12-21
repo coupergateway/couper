@@ -6,6 +6,16 @@ Unreleased changes are available as `coupergateway/couper:edge` container.
 
 ---
 
+## [1.14.9](https://github.com/coupergateway/couper/releases/tag/v1.14.9)
+
+* **Security**
+  * dependency: build with [go 1.26.12](https://go.dev/doc/devel/release#go1.26.12): fixes excessive CPU and memory use in `net/http`, `net/http/httputil` and `mime/multipart` for crafted media types ([GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037), [CVE-2026-97048](https://www.cve.org/CVERecord?id=CVE-2026-97048)), `Content-Disposition` headers ([GO-2026-7039](https://pkg.go.dev/vuln/GO-2026-7039), [CVE-2026-97049](https://www.cve.org/CVERecord?id=CVE-2026-97049)), hostnames ([GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051), [CVE-2026-97044](https://www.cve.org/CVERecord?id=CVE-2026-97044)) and trailers ([GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052), [CVE-2026-97047](https://www.cve.org/CVERecord?id=CVE-2026-97047)), and HTTP/2 connections through an HTTPS proxy pooled under the target authority ([GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049), [CVE-2026-97053](https://www.cve.org/CVERecord?id=CVE-2026-97053)) ([#1097](https://github.com/coupergateway/couper/pull/1097))
+  * dependency: `golang.org/x/net` 0.62.0 → 0.64.0 — fixes the same hostname and trailer issues ([GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051), [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)) in `golang.org/x/net` ([#1096](https://github.com/coupergateway/couper/pull/1096))
+  * dependency: `github.com/beevik/etree` 1.7.0 → 1.7.1 — fixes quadratic CPU use for crafted XML ([GO-2026-6817](https://pkg.go.dev/vuln/GO-2026-6817), [GHSA-x27v-cqwr-28jx](https://github.com/advisories/GHSA-x27v-cqwr-28jx)). Couper parses SAML responses and metadata with it ([#1095](https://github.com/coupergateway/couper/pull/1095))
+
+* **Dependencies**
+  * `golang.org/x/crypto` 0.59.0 → 0.60.0 ([#1096](https://github.com/coupergateway/couper/pull/1096))
+
 ## [1.14.8](https://github.com/coupergateway/couper/releases/tag/v1.14.8)
 
 * **Security**
