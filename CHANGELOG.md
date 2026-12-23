@@ -12,6 +12,9 @@ Unreleased changes are available as `coupergateway/couper:edge` container.
 * **Changed**
   * Responses are gzip compressed only from 256 bytes instead of 60 bytes. Below that size, gzip makes the response larger or saves only a few bytes ([#1086](https://github.com/coupergateway/couper/pull/1086))
 
+* **Fixed**
+  * A backend `origin` that evaluates to an empty string now raises the `backend_origin` error. An [`error_handler`](https://docs.couper.io/configuration/block/error_handler) can catch it by name, as `backend`, or as `*`. A broken configuration still raises the uncatchable `configuration` error ([#983](https://github.com/coupergateway/couper/issues/983))
+
 ---
 
 ## [1.14.8](https://github.com/coupergateway/couper/releases/tag/v1.14.8)
